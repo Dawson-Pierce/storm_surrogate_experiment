@@ -2,6 +2,8 @@
 
 `LightningFieldSurrogate` in `lightning.py` trains, predicts, and verifies one global lightning model. It loads the retained three-field fit by default. `weather.py` supplies two anonymous S3 readers, `download_era5(when)` and `download_glm(start, seconds)`.
 
+![GOES-19 GLM observed 3,236 flashes and the ERA5 surrogate simulated 2,724 flashes on August 20, 2025, from 12:00 to 12:05 UTC.](figures/glm_vs_surrogate_flashes.png)
+
 ## Run on an archive hour
 
 From this directory run `docker compose run --build --rm fetch 2025-08-22T12`. The same workflow runs in Python with `python fetch_weather.py 2025-08-22T12` after installing `requirements.txt`. Both commands fetch new data. They write the ERA5 input fields, the global predicted log intensity and expected cell counts, and the GOES-19 flash coordinates to `downloads/`. The default verification window is five minutes. Docker needs outbound access to build the image and reach both archives.
