@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!lightning.py
+!weather.py
+!fetch_weather.py
+!data
+data/*
+!data/fitted.npz
